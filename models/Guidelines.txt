@@ -1,0 +1,59 @@
+1. Replace your word tokenizer with a BPE tokenizer using `sentencepiece` or HuggingFace `tokenizers`.
+
+2. Convert your dataset into one giant continuous text stream instead of isolated chats.
+
+3. Implement proper train/validation dataset splitting.
+
+4. Add mini-batch training (`batch_size > 1`).
+
+5. Rewrite your dataloader to randomly sample context windows from the dataset.
+
+6. Increase `block_size` from `32` → `128`.
+
+7. Add dropout layers to attention and feedforward blocks.
+
+8. Replace `ReLU` with `GELU`.
+
+9. Add causal masking exactly like GPT-2.
+
+10. Switch to GPT-2 style LayerNorm ordering (Pre-LN).
+
+11. Add learned positional embeddings.
+
+12. Add gradient clipping.
+
+13. Switch optimizer fully to `AdamW`.
+
+14. Add learning rate scheduling with warmup.
+
+15. Add mixed precision (`torch.cuda.amp`) training.
+
+16. Add checkpoint saving/loading.
+
+17. Add validation loss evaluation every few steps.
+
+18. Train on a real dataset like TinyStories.
+
+19. Scale embeddings from `64` → `256`.
+
+20. Scale layers from `4` → `8`.
+
+21. Scale attention heads from `4` → `8`.
+
+22. Increase context window to `256` or `512`.
+
+23. Add temperature + top-k sampling during generation.
+
+24. Add proper EOS token handling.
+
+25. Replace naive generation loop with KV-cache generation later.
+
+26. Learn parameter counting and VRAM estimation.
+
+27. Train until validation loss consistently decreases.
+
+28. Study nanoGPT implementation line-by-line.
+
+29. Reproduce a small GPT-2 architecture exactly.
+
+30. Only THEN start increasing parameter count aggressively.
